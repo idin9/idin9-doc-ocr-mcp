@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idin9-doc-ocr-mcp"
+version = "1.0.0"
+description = "Standalone MCP server for document OCR & Thai tax invoice processing with automated scanner ingestion and SQLite storage."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "idin9" }]
+keywords = ["mcp", "ocr", "tax-invoice", "thai", "smb", "scanner"]
+dependencies = [
+    "mcp>=1.2.0,<2",
+    "pydantic>=2.7.0",
+    "PyMuPDF>=1.24.0",
+    "Pillow>=10.3.0",
+    "pytesseract>=0.3.10",
+    "smbprotocol>=1.13.0",
+    "watchdog>=4.0.0",
+    "python-dotenv>=1.0.1",
+    "loguru>=0.7.2",
+    "requests>=2.31.0",
+    "flask>=3.0.0",
+    "jinja2>=3.1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.4.0"]
+
+[project.scripts]
+idin9-doc-ocr-mcp = "src.mcp_server:main"
+idin9-doc-ocr-webui = "src.webui:main"
+
+[tool.setuptools]
+packages = ["src", "src.ingestion", "src.ocr_engine", "src.parsers", "src.models", "src.storage"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
