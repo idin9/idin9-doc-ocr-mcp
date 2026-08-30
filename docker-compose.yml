@@ -1,0 +1,25 @@
+services:
+  idin9-doc-ocr-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: idin9-doc-ocr-mcp:latest
+    container_name: idin9-doc-ocr-mcp
+    restart: unless-stopped
+    environment:
+      SCAN_DROP_DIR: /app/data/drop
+      STAGING_DIR: /app/data/staging
+      PROCESSED_DIR: /app/data/processed
+      NEED_TRAIN_DIR: /app/data/Need-Train
+      FAILED_DIR: /app/data/failed
+      DB_PATH: /app/data/idin9_doc_ocr.db
+      TESSERACT_CMD: tesseract
+      OCR_LANGUAGES: tha+eng
+      OCR_DPI: "300"
+      LOG_LEVEL: INFO
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./.env:/app/.env:ro
+    stdin_open: true
+    tty: true
